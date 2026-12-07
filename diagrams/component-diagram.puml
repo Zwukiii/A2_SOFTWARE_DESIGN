@@ -12,11 +12,11 @@ root {
   FontColor #1F2937
 }
 element { BackgroundColor #F1F5F9; LineColor #475569; LineThickness 1.2; RoundCorner 6 }
-arrow   { LineColor #475569; LineThickness 1.2; FontSize 12; MaximumWidth 180 }
+arrow   { LineColor #475569; LineThickness 1.2; FontSize 14; MaximumWidth 180 }
 note    { BackgroundColor #FFF7E0; LineColor #B45309; FontSize 12; MaximumWidth 220 }
 title   { FontSize 18; FontStyle bold }
 caption { FontSize 12; FontColor #64748B }
-legend  { FontSize 12; BackgroundColor white; LineColor #CBD5E1; MaximumWidth 320 }
+legend  { FontSize 14; BackgroundColor white; LineColor #CBD5E1; MaximumWidth 320 }
 .accent { BackgroundColor #1D4ED8; FontColor white; LineColor #1E3A8A }
 .alert  { BackgroundColor #FEE2E2; FontColor #7F1D1D; LineColor #B91C1C }
 .muted  { BackgroundColor #F8FAFC; FontColor #64748B; LineColor #CBD5E1 }
@@ -28,18 +28,37 @@ skinparam componentStyle uml2
 skinparam packageStyle rectangle
 hide circle
 hide empty members
-skinparam nodesep 42
-skinparam ranksep 44
+skinparam nodesep 36
+skinparam ranksep 40
 
-component "Field Sensors" as Sensors <<external>>
+component "Sensor System" as Sensors <<external>>
+class "Sensor Collection" as ICollection <<interface>> {}
+component "Drone System" as Drone <<external>>
 package ForestGuard {
-  class "Observation Intake" as IObservation <<interface>> {}
+  class "Observation Intake" as IObservation <<interface>> {
+    Submit by stable ID
+    Return durable receipt
+  }
   component "Edge Detection" as Edge
-  class "Outbound Staging" as IStaging <<interface>> {}
+  class "Outbound Staging" as IStaging <<interface>> {
+    Commit staged records
+    Report capacity failure
+  }
   component "Field Transfer" as Transfer
-  class "Field Ingestion" as IIngestion <<interface>> {}
+  class "Field Ingestion" as IIngestion <<interface>> {
+    Accept records by stable ID
+    Acknowledge committed IDs
+    Read site collection requests
+  }
+  class "Drone Evidence Intake" as IDrone <<interface>> {}
   component "Alert Management" as Alerts
-  class "Alert Workflow" as IWorkflow <<interface>> {}
+  class "Alert Workflow" as IWorkflow <<interface>> {
+    Read alert and evidence
+    Request additional evidence
+    Submit operator decision
+    Resume ordered alert stream
+    Reconcile expired position
+  }
   component "Operator Console" as Console
   class "Monitoring Interface" as IMonitoring <<interface>> {}
   class "Confirmed Alerts" as IConfirmed <<interface>> {}
@@ -58,6 +77,10 @@ Edge .> IStaging : <<requires>>
 IStaging <|.. Transfer
 Transfer ..> IIngestion : <<requires>>
 IIngestion <|. Alerts
+Transfer ..> ICollection
+Sensors ..|> ICollection
+Drone ..> IDrone
+Alerts ..|> IDrone
 
 Alerts ..|> IWorkflow
 IWorkflow <.. Console : <<requires>>

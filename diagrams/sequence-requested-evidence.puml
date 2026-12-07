@@ -1,0 +1,76 @@
+@startuml
+' ---- house style (print) ----
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam maxMessageSize 160
+skinparam wrapWidth 160
+<style>
+root {
+  FontName Helvetica
+  FontSize 12
+  FontColor #1F2937
+}
+element { BackgroundColor #F1F5F9; LineColor #475569; LineThickness 1; RoundCorner 6 }
+arrow   { LineColor #475569; LineThickness 1; FontSize 11; MaximumWidth 160 }
+note    { BackgroundColor #FFF7E0; LineColor #B45309; FontSize 11; MaximumWidth 200 }
+title   { FontSize 15; FontStyle bold }
+caption { FontSize 11; FontColor #64748B }
+legend  { FontSize 11; BackgroundColor white; LineColor #CBD5E1; MaximumWidth 320 }
+.accent { BackgroundColor #1D4ED8; FontColor white; LineColor #1E3A8A }
+.alert  { BackgroundColor #FEE2E2; FontColor #7F1D1D; LineColor #B91C1C }
+.muted  { BackgroundColor #F8FAFC; FontColor #64748B; LineColor #CBD5E1 }
+sequenceDiagram {
+  participant { Margin 0 12 }
+  lifeLine    { LineColor #94A3B8 }
+  group       { FontSize 11 }
+}
+</style>
+hide stereotype
+
+title Request and receive additional evidence
+hide footbox
+participant "Sensor System" as Sensors
+participant "Field Transfer" as Transfer
+participant "Alert Management" as Alerts
+participant "Drone System" as Drone
+participant "Operator Console" as Console
+actor "Monitoring Operator" as Operator
+
+Operator -> Console : Request evidence
+Console -> Alerts : Submit evidence request
+Alerts -> Alerts : Record request
+note over Alerts, Console
+  Alert Workflow carries requests and status.
+  Each request has a stable ID.
+end note
+
+alt Nearby sensors
+  Transfer -> Alerts : Read site requests
+  Alerts --> Transfer : Return pending requests
+  Transfer -> Sensors : Request observations
+  note over Sensors, Transfer
+    Sensor Collection initiates sampling.
+    Requests wait centrally during outages.
+  end note
+  ref over Sensors, Alerts
+    Durable staging and selective retransmission
+  end ref
+else Drone
+  Console --> Operator : Show handoff details
+  note over Drone, Operator
+    Operator hands off the request ID and target area.
+    Drone dispatch is external.
+  end note
+  Drone ->> Alerts : Submit drone observations
+  Alerts -> Alerts : Commit or deduplicate
+  Alerts -->> Drone : Acknowledge accepted IDs
+  note over Alerts, Drone
+    Drone Evidence Intake accepts observations.
+  end note
+end
+Alerts -> Alerts : Link matching evidence
+Alerts -> Alerts : Reassess likelihood and location
+Console -> Alerts : Read investigation data
+Alerts --> Console : Return evidence and status
+Console --> Operator : Present updated evidence
+@enduml

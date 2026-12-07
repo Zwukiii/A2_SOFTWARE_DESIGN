@@ -1,25 +1,88 @@
 @startuml
+' ---- house style (slide) ----
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam maxMessageSize 180
+skinparam wrapWidth 180
+<style>
+root {
+  FontName Helvetica
+  FontSize 14
+  FontColor #1F2937
+}
+element { BackgroundColor #F1F5F9; LineColor #475569; LineThickness 1.2; RoundCorner 6 }
+arrow   { LineColor #475569; LineThickness 1.2; FontSize 13; MaximumWidth 180 }
+note    { BackgroundColor #FFF7E0; LineColor #B45309; FontSize 12; MaximumWidth 220 }
+title   { FontSize 18; FontStyle bold }
+caption { FontSize 12; FontColor #64748B }
+legend  { FontSize 12; BackgroundColor white; LineColor #CBD5E1; MaximumWidth 320 }
+.accent { BackgroundColor #1D4ED8; FontColor white; LineColor #1E3A8A }
+.alert  { BackgroundColor #FEE2E2; FontColor #7F1D1D; LineColor #B91C1C }
+.muted  { BackgroundColor #F8FAFC; FontColor #64748B; LineColor #CBD5E1 }
+sequenceDiagram {
+  participant { Margin 0 12 }
+  lifeLine    { LineColor #94A3B8 }
+  group       { FontSize 13 }
+}
+</style>
+hide stereotype
+
+title Resumable alerting and operator decision
+hide footbox
 participant "Field Transfer" as Transfer
 participant "Alert Management" as Alerts
 participant "Operator Console" as Console
 actor "Monitoring Operator" as Operator
 
-Transfer ->> Alerts : Send additional evidence [Field Ingestion]
-Alerts -> Alerts : Persist and link new evidence
-Alerts -->> Transfer : Acknowledge durable acceptance
-Alerts -> Alerts : Reassess estimated likelihood and location
-opt Available evidence supports an inspection recommendation
-  Alerts -> Alerts : Generate drone inspection recommendation
+Console -> Alerts : Subscribe to ordered alerts\n[Alert Workflow]
+Transfer ->> Alerts : Submit potential alert\n[Field Ingestion]
+Alerts -> Alerts : Commit alert and stream entry
+Alerts -->> Transfer : Acknowledge durable receipt
+Alerts ->> Console : Push potential alert\n[Alert Workflow]
+Console -> Console : Deduplicate by alert ID
+Console ->> Operator : Present active alert\n[Monitoring Interface]
+Console -> Console : Advance processed position
+
+opt Console reconnects
+  ref over Alerts, Console
+    Operator console reconnection
+  end ref
 end
-Operator -> Console : Open alert [Monitoring Interface]
-Console -> Alerts : Read alert and linked evidence [Alert Workflow]
-Alerts --> Console : Evidence, latest estimates and any recommendation
+
+opt New evidence
+  Transfer ->> Alerts : Submit evidence\n[Field Ingestion]
+  Alerts -> Alerts : Commit and link evidence
+  Alerts -->> Transfer : Acknowledge durable receipt
+  Alerts -> Alerts : Reassess likelihood and location
+  opt Inspection warranted
+    Alerts -> Alerts : Generate inspection recommendation
+  end
+end
+Operator -> Console : Open alert\n[Monitoring Interface]
+Console -> Alerts : Read alert and evidence\n[Alert Workflow]
+Alerts --> Console : Return current investigation data
 Console --> Operator : Present investigation details
-Operator -> Console : Confirm or reject alert [Monitoring Interface]
-Console -> Alerts : Submit operator decision [Alert Workflow]
-alt Operator confirms
-  Alerts -> Alerts : Persist confirmation and make confirmed alert available
-else Operator rejects
-  Alerts -> Alerts : Persist rejection
+opt More evidence needed
+  ref over Alerts, Console, Operator
+    Request and receive additional evidence
+  end ref
+end
+Console -> Alerts : Read current assessment\n[Alert Workflow]
+note over Alerts
+  Correlate available observations
+  to update likelihood and location.
+end note
+Alerts --> Console : Return current assessment
+Console --> Operator : Show likelihood and location
+note right of Operator
+  Review the current assessment.
+end note
+Operator -> Console : Confirm or reject alert\n[Monitoring Interface]
+Console -> Alerts : Submit operator decision\n[Alert Workflow]
+alt Confirmed
+  Alerts -> Alerts : Record confirmation
+  Alerts -> Alerts : Make alert eligible for notification
+else Rejected
+  Alerts -> Alerts : Record rejection
 end
 @enduml

@@ -1,30 +1,70 @@
 @startuml
+' ---- house style (slide) ----
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam maxMessageSize 180
+skinparam wrapWidth 180
+<style>
+root {
+  FontName Helvetica
+  FontSize 14
+  FontColor #1F2937
+}
+element { BackgroundColor #F1F5F9; LineColor #475569; LineThickness 1.2; RoundCorner 6 }
+arrow   { LineColor #475569; LineThickness 1.2; FontSize 13; MaximumWidth 180 }
+note    { BackgroundColor #FFF7E0; LineColor #B45309; FontSize 13; MaximumWidth 220 }
+title   { FontSize 18; FontStyle bold }
+caption { FontSize 12; FontColor #64748B }
+legend  { FontSize 12; BackgroundColor white; LineColor #CBD5E1; MaximumWidth 320 }
+.accent { BackgroundColor #1D4ED8; FontColor white; LineColor #1E3A8A }
+.alert  { BackgroundColor #FEE2E2; FontColor #7F1D1D; LineColor #B91C1C }
+.muted  { BackgroundColor #F8FAFC; FontColor #64748B; LineColor #CBD5E1 }
+</style>
+hide stereotype
+' ---- layout (Graphviz dot) ----
+skinparam linetype polyline
+skinparam nodesep 50
+skinparam ranksep 60
+left to right direction
+
+title ForestGuard logical deployment
+
 node "Field Site" as Field {
-  node "Environmental Sensors" as Sensors <<device>>
+  node "Environmental Sensors" as Sensors <<device>> {
+    artifact "Replay buffer\nwhere supported" as SensorBuffer
+  }
   node "Edge Computing Device" as Edge <<device>> {
     artifact "Edge Detection" as Detection
     artifact "Field Transfer" as Transfer
-    artifact "Durable outbound staging data" as Queue
-    Transfer ..> Queue : reads and writes
+    artifact "Durable field journal" as Queue
+    Transfer ..> Queue : records and receipts
   }
-  Sensors -- Edge : observations
+  Sensors -- Edge : sensor-to-edge link
 }
 node "Central Monitoring Infrastructure" as Central {
-  artifact "Alert Management"
-  artifact "Operator Console"
-  artifact "Emergency Notification"
+  artifact "Alert Management" as Alerts
+  artifact "Observations, requests\nand alert history" as CentralState
+  Alerts ..> CentralState : reads and writes
+  artifact "Operator Console" as Console
+  artifact "Emergency Notification" as Notify
 }
 node "External Delivery Channel" as Channel <<external>>
 node "Responder Endpoint" as Responder <<external>>
-node "Autonomous Drone" as Drone <<external>>
+node "Drone System" as Drone <<external>>
 
-Field -- Central : intermittent field link\nprioritized alerts and observations
-Central -- Channel : notification submission and delivery updates
+Field -- Central : field-to-central link
+Drone --> Central : submit drone evidence
+Central -- Channel : send notifications\nreport delivery
 Channel -- Responder : notification delivery
-Responder -- Central : acknowledgement\ntransport open
+Responder --- Central : receipt
+
+note right of Responder
+  Acknowledgement transport
+  remains open.
+end note
 
 note right of Drone
-  Drone operation is external.
-  Evidence integration remains open.
+  External dispatch and flight control.
+  A ground service may submit evidence.
 end note
 @enduml

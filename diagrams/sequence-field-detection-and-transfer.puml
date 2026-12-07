@@ -1,23 +1,92 @@
 @startuml
-participant "Field Sensors" as Sensors
+' ---- house style (slide) ----
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam maxMessageSize 180
+skinparam wrapWidth 180
+<style>
+root {
+  FontName Helvetica
+  FontSize 14
+  FontColor #1F2937
+}
+element { BackgroundColor #F1F5F9; LineColor #475569; LineThickness 1.2; RoundCorner 6 }
+arrow   { LineColor #475569; LineThickness 1.2; FontSize 12; MaximumWidth 180 }
+note    { BackgroundColor #FFF7E0; LineColor #B45309; FontSize 12; MaximumWidth 220 }
+title   { FontSize 18; FontStyle bold }
+caption { FontSize 12; FontColor #64748B }
+legend  { FontSize 12; BackgroundColor white; LineColor #CBD5E1; MaximumWidth 320 }
+.accent { BackgroundColor #1D4ED8; FontColor white; LineColor #1E3A8A }
+.alert  { BackgroundColor #FEE2E2; FontColor #7F1D1D; LineColor #B91C1C }
+.muted  { BackgroundColor #F8FAFC; FontColor #64748B; LineColor #CBD5E1 }
+sequenceDiagram {
+  participant { Margin 0 12 }
+  lifeLine    { LineColor #94A3B8 }
+  group       { FontSize 12 }
+}
+</style>
+hide stereotype
+
+title Durable staging and selective retransmission
+hide footbox
+participant "Sensor System" as Sensors
 participant "Edge Detection" as Edge
 participant "Field Transfer" as Transfer
 participant "Alert Management" as Alerts
 
-Sensors -> Edge : Submit observation [Observation Intake]
-Edge -> Edge : Evaluate observation
-Edge -> Transfer : Stage observation and any potential alert\n[Outbound Staging]
-Transfer -> Transfer : Persist items with stable identifiers
-Transfer --> Edge : Staging accepted
+note over Sensors, Edge
+  Capable sensors buffer while disconnected.
+  Replay pending IDs when the sensor link returns.
+end note
+Sensors -> Edge : Submit observation\n[Observation Intake]
+Edge -> Edge : Check acceptance by ID
+opt Replay
+  Edge --> Sensors : Repeat durable receipt
+end
+opt New observation
+  Edge -> Edge : Evaluate detection update
+  Edge -> Transfer : Stage observation and any alert\n[Outbound Staging]
+  alt Committed
+    Transfer -> Transfer : Commit records and acceptance
+    Transfer --> Edge : Acknowledge durable staging
+    Edge -> Edge : Apply detection update
+    Edge --> Sensors : Return durable receipt
+  else Full
+    Transfer --> Edge : Report capacity failure
+    Edge --> Sensors : Return retryable failure
+  end
+end
+opt Conflict
+  Edge --> Sensors : Flag conflicting payload
+end
+note over Sensors
+  Retain until durable receipt arrives.
+  Retry pending IDs with backoff.
+end note
 
-loop While an item remains pending
-  Transfer ->> Alerts : Attempt prioritized send [Field Ingestion]
-  alt Central acknowledgement received
-    Alerts -> Alerts : Persist new item or recognize duplicate
-    Alerts -->> Transfer : Acknowledge durable acceptance
-    Transfer -> Transfer : Mark item transferred
-  else Connection unavailable or acknowledgement missing
-    Transfer -> Transfer : Retain staged item and back off
+opt Restart
+  Transfer -> Transfer : Restore journal and receipt state
+  Edge -> Edge : Restore detection state
+end
+
+note over Transfer
+  Prioritize live alerts.
+  Reserve service for recovery and routine traffic.
+  Flush routine batches at 200 ms or 20 items.
+end note
+
+loop Unacknowledged records
+  opt Central link available
+    Transfer ->> Alerts : Send pending IDs and records\n[Field Ingestion]
+    Alerts -> Alerts : Commit new records
+    Alerts -> Alerts : Verify matching duplicates
+    opt Receipt arrives
+      Alerts -->> Transfer : Acknowledge committed IDs
+      Transfer -> Transfer : Persist receipts before reclaiming
+    end
+  end
+  opt IDs still pending
+    Transfer -> Transfer : Retain and retry with backoff
   end
 end
 @enduml

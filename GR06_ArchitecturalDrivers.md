@@ -16,10 +16,10 @@
 
 | ID | Use Case | Requirement Traceability |
 | :--- | :--- | :--- |
-| UC1 |Detect potential wildfires | FR2, FR3 |
-| UC2 |Investigate potential wildfire alerts | FR3, FR4 |
-| UC3 | Confirm or reject wildfire alerts | FR4 |
-| UC4 | Notify emergency response personnel |  FR1, FR5 |
+| UC1 | Detect potential wildfires from available environmental observations. Associate each sensor observation with its source, location, and observation time. | FR2, FR3 |
+| UC2 | Investigate potential wildfire alerts and review the estimated wildfire likelihood and location based on the available observations. If the available evidence is insufficient, the monitoring operator can request additional observations from nearby sensors or request deployment of an available drone. ForestGuard does not directly control drones (TC6). | FR3, FR4, [RE1 Task 3](Assignment%20RE.pdf#page=3) |
+| UC3 | Confirm or reject wildfire alerts after the monitoring operator investigates the available evidence. | FR4 |
+| UC4 | Notify relevant emergency response personnel after a wildfire alert is confirmed. Store the notification delivery and acknowledgement status. | FR1, FR5 |
 | UC5 | Recommend drone inspection | FR6 |
 
 ### Selection and Justification

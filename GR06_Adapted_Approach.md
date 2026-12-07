@@ -206,11 +206,11 @@ The numerical targets require customer validation. Available storage capacity, n
 
 ## 9. Iteration Plan
 
-| Iteration | Goal | Driver IDs |
-| :--- | :--- | :--- |
-| 1 | Establish the overall system structure and assign responsibilities | UC1-UC5, TC1-TC6, OC1 |
-| 2 | Refine the architecture to support rapid wildfire detection. | QA1, AC1, AC3 |
-| 3 |Refine the architecture to support reliable data recovery during network failures | QA2, AC2, AC3 |
+| Iteration | Goal | Driver IDs | Status |
+| :--- | :--- | :--- | :--- |
+| 1 | Establish the overall system structure and assign responsibilities | UC1-UC5, TC1-TC6, OC1 | Completed |
+| 2 | Refine the architecture to support rapid wildfire detection. | QA1, AC1, AC3 | Completed |
+| 3 |Refine the architecture to support reliable data recovery during network failures | QA2, AC2, AC3 | Completed |
 
 ### 9.1 Justification of Iteration Plan
 Performance and reliability are equally important since both have high business value and architectural impact. The first iteration establishes the overall structure. While the following iterations focus on the quality attributes. Each iteration follows ADD step 2-7.
