@@ -110,7 +110,7 @@ Recorded the prompt and response as P02 and logged Step 2 as approved based on y
 
 #### Human Decision and Justification
 
-I accept, and everytime add the new iteration into the md
+I accept, and every time add the new iteration into the md
 
 Accepted. I agree with the proposal because Step 3 is about selecting the architectural elements to refine. Since this is the first iteration, it is better to look at the whole system from a bird's-eye view instead of focusing on specific components. These will be defined in later steps.
 
@@ -523,7 +523,7 @@ The 10-second customer requirement remains unverified. **The Iteration 2 goal aw
 
 #### Human Decision and Justification
 
-Accepted. I agree with the proposed goal since it follows the customer requirements. C1 requires us to consider whether reducing alert latency increases false alarms or missed detections. AC3 requires us to prioritize network traffic while preserving the observations needed for accurate detection and operator investigation. This is important when handling up to 100 observations per second.
+Accepted. I agree with the proposed goal since it follows the customer requirements. AC1 requires us to consider whether reducing alert latency increases false alarms or missed detections. AC3 requires us to prioritize network traffic while preserving the observations needed for accurate detection and operator investigation. This is important when handling up to 100 observations per second.
 
 **Before**
 
@@ -700,7 +700,7 @@ I recorded your Step 4 approval verbatim, restored the missing prior design entr
 
 #### Human Decision and Justification
 
-Accepted. Dividing the 10-second requirement into individual latency budgets makes it easier to identify bottlenecks and debug the system.´Components that require less processing can have smaller latency budgets, while more demanding components can have larger budgets.  However, we need to test whether these budgets are realistic. If they cannot be maintained, we need to reconsider our architectural decisions or redistribute the budgets.
+Accepted. Dividing the 10-second requirement into individual latency budgets makes it easier to identify bottlenecks and debug the system. Components that require less processing can have smaller latency budgets, while more demanding components can have larger budgets.  However, we need to test whether these budgets are realistic. If they cannot be maintained, we need to reconsider our architectural decisions or redistribute the budgets.
 
 **Before**
 
@@ -1155,7 +1155,7 @@ The requirements trace to the components, interfaces, UML views, and ADRs across
 
 #### Human Decision and Justification
 
-Accepted. I agree with the evaluation because it coversQA2, AC2 and AC3 while maintaining compatibility with QA1. The proposed recovery methods can reduce unnecessarynetwork traffic and prevent duplicate observations fromtaking up storage. However, we still need to test and verify that the architecture can meet both QA1 and QA2 under the specified conditions.
+Accepted. I agree with the evaluation because it covers QA2, AC2 and AC3 while maintaining compatibility with QA1. The proposed recovery methods can reduce unnecessary network traffic and prevent duplicate observations from taking up storage. However, we still need to test and verify that the architecture can meet both QA1 and QA2 under the specified conditions.
 
 All three planned ADD iterations are complete. The proposed QA1 threshold remains 10 seconds under the specified conditions and requires customer validation. QA1 and QA2 remain unverified.
 
