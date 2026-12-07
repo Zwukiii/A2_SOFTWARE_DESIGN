@@ -1,0 +1,29 @@
+@startuml
+participant "Alert Management" as Alerts
+participant "Emergency Notification" as Notify
+participant "External Delivery Channel" as Channel
+actor "Emergency Response Personnel" as Responder
+
+Notify -> Alerts : Read notification-eligible records [Confirmed Alerts]
+alt Operator confirmation has been durably recorded
+  Alerts --> Notify : Confirmed alert record
+  Notify -> Notify : Create or reuse notification record
+  Notify -> Channel : Submit notification with stable ID
+  opt Channel delivers the notification
+    Channel ->> Responder : Deliver notification
+  end
+  par Delivery report
+    opt Channel reports a delivery outcome
+      Channel ->> Notify : Report delivery outcome with ID and recipient
+      Notify -> Notify : Update delivery status
+    end
+  else Recipient acknowledgement
+    opt Recipient explicitly acknowledges
+      Responder ->> Notify : Acknowledge with ID and recipient\n[Notification Acknowledgement]
+      Notify -> Notify : Update acknowledgement status independently
+    end
+  end
+else No operator confirmation
+  Alerts --> Notify : No eligible record
+end
+@enduml

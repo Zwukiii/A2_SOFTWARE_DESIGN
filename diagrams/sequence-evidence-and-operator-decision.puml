@@ -1,0 +1,25 @@
+@startuml
+participant "Field Transfer" as Transfer
+participant "Alert Management" as Alerts
+participant "Operator Console" as Console
+actor "Monitoring Operator" as Operator
+
+Transfer ->> Alerts : Send additional evidence [Field Ingestion]
+Alerts -> Alerts : Persist and link new evidence
+Alerts -->> Transfer : Acknowledge durable acceptance
+Alerts -> Alerts : Reassess estimated likelihood and location
+opt Available evidence supports an inspection recommendation
+  Alerts -> Alerts : Generate drone inspection recommendation
+end
+Operator -> Console : Open alert [Monitoring Interface]
+Console -> Alerts : Read alert and linked evidence [Alert Workflow]
+Alerts --> Console : Evidence, latest estimates and any recommendation
+Console --> Operator : Present investigation details
+Operator -> Console : Confirm or reject alert [Monitoring Interface]
+Console -> Alerts : Submit operator decision [Alert Workflow]
+alt Operator confirms
+  Alerts -> Alerts : Persist confirmation and make confirmed alert available
+else Operator rejects
+  Alerts -> Alerts : Persist rejection
+end
+@enduml

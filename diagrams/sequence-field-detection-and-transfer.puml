@@ -1,0 +1,23 @@
+@startuml
+participant "Field Sensors" as Sensors
+participant "Edge Detection" as Edge
+participant "Field Transfer" as Transfer
+participant "Alert Management" as Alerts
+
+Sensors -> Edge : Submit observation [Observation Intake]
+Edge -> Edge : Evaluate observation
+Edge -> Transfer : Stage observation and any potential alert\n[Outbound Staging]
+Transfer -> Transfer : Persist items with stable identifiers
+Transfer --> Edge : Staging accepted
+
+loop While an item remains pending
+  Transfer ->> Alerts : Attempt prioritized send [Field Ingestion]
+  alt Central acknowledgement received
+    Alerts -> Alerts : Persist new item or recognize duplicate
+    Alerts -->> Transfer : Acknowledge durable acceptance
+    Transfer -> Transfer : Mark item transferred
+  else Connection unavailable or acknowledgement missing
+    Transfer -> Transfer : Retain staged item and back off
+  end
+end
+@enduml

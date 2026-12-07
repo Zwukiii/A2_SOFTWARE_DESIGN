@@ -1,0 +1,30 @@
+@startuml
+node "Field Site" as Field {
+  node "Environmental Sensors" as Sensors <<device>>
+  node "Edge Computing Device" as Edge <<device>> {
+    artifact "Edge Detection" as Detection
+    artifact "Field Transfer" as Transfer
+    artifact "Durable outbound staging data" as Queue
+    Transfer ..> Queue : reads and writes
+  }
+  Sensors -- Edge : observations
+}
+node "Central Monitoring Infrastructure" as Central {
+  artifact "Alert Management"
+  artifact "Operator Console"
+  artifact "Emergency Notification"
+}
+node "External Delivery Channel" as Channel <<external>>
+node "Responder Endpoint" as Responder <<external>>
+node "Autonomous Drone" as Drone <<external>>
+
+Field -- Central : intermittent field link\nprioritized alerts and observations
+Central -- Channel : notification submission and delivery updates
+Channel -- Responder : notification delivery
+Responder -- Central : acknowledgement\ntransport open
+
+note right of Drone
+  Drone operation is external.
+  Evidence integration remains open.
+end note
+@enduml
