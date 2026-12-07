@@ -4,10 +4,14 @@ participant "Emergency Notification" as Notify
 participant "External Delivery Channel" as Channel
 actor "Emergency Response Personnel" as Responder
 
-Notify -> Alerts : Read notification-eligible records [Confirmed Alerts]
-alt Operator confirmation has been durably recorded
+Notify -> Alerts : Read confirmed alerts\n[Confirmed Alerts]
+note over Alerts
+  Read durable confirmation state,
+  including after restart.
+end note
+alt Confirmed
   Alerts --> Notify : Confirmed alert record
-  Notify -> Notify : Create or reuse notification record
+  Notify -> Notify : Reuse or create record by stable ID
   Notify -> Channel : Submit notification with stable ID
   opt Channel delivers the notification
     Channel ->> Responder : Deliver notification

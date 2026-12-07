@@ -201,9 +201,9 @@ Recorded the full exchange under [P03](/Users/alen/github/A2_SOFTWARE_DESIGN/GR0
 
 The Step 5 instruction refers to the concepts as approved:
 
-> Based on the approved architectural concepts from Step 4:
+Based on the approved architectural concepts from Step 4:
 
-**Evidence unavailable.** No standalone Step 4 approval or accompanying human justification could be recovered from the visible conversation.
+**Evidence unavailable.** The original ADD conversation, the available follow-up Codex logs, and the repository history contain no standalone human approval or rationale for Iteration 1, Step 4. The Step 5 instruction above is the surviving human evidence that the concepts were treated as approved. The design rationale in the AI response remains attributed to the AI.
 
 **Before**
 
@@ -312,7 +312,7 @@ Present the revised Step 5 proposal for review.
 Do not proceed to Step 6 yet.
 ```
 
-> I accept the revised Step 5 proposal because the missing responsibilities have been addressed.
+I accept the revised Step 5 proposal because the missing responsibilities have been addressed.
 
 **Evidence unavailable.** No conversation source could be recovered for the extra paragraph previously recorded here. The original justification and subsequent approval are preserved above.
 
@@ -409,18 +409,15 @@ The revised diagram is ready for approval. Step 7 remains on hold.
 
 #### Human Decision and Justification
 
-> I accept the revised architectural diagrams because
-> the component diagram is clearer, the interfaces are
-> easier to identify, and the dependencies are easier
-> to follow.
+I accept the revised architectural diagrams because the component diagram is clearer, the interfaces are easier to identify, and the dependencies are easier to follow.
 
 **Before**
 
-> Approved Component Design
+Approved Component Design
 
 **After**
 
-> Approved Architecture Views
+Approved Architecture Views
 
 ---
 
@@ -473,15 +470,15 @@ The evaluation also flags queue saturation and backlog recovery, evidence arrivi
 
 #### Human Decision and Justification
 
-> I accept the evaluation. However, we need to address the identified issue to follow QA1, where the system must actively inform the monitoring operator within 10 seconds under the specified conditions, since this is a customer requirement.
+I accept the evaluation. However, we need to address the identified issue to follow QA1, where the system must actively inform the monitoring operator within 10 seconds under the specified conditions, since this is a customer requirement.
 
 **Before**
 
-> The revised diagrams were accepted in Iteration 1, Step 6.
+The revised diagrams were accepted in Iteration 1, Step 6.
 
 **After**
 
-> The design assigns the main responsibilities for UC1–UC5 and gives a plausible way to address TC1–TC6 and OC1.
+The design assigns the main responsibilities for UC1–UC5 and gives a plausible way to address TC1–TC6 and OC1.
 
 Evaluation findings and validation needs are recorded in [the architecture document](GR06_Architecture.md#6-iteration-1-evaluation--approved).
 
@@ -526,19 +523,15 @@ The 10-second customer requirement remains unverified. **The Iteration 2 goal aw
 
 #### Human Decision and Justification
 
-> Accepted. I agree with the proposed goal since it follows the customer requirements.
->
-> AC1 requires us to consider whether reducing alert latency increases false alarms or missed detections.
->
-> AC3 requires us to prioritize network traffic while preserving the observations needed for accurate detection and operator investigation. This is important when handling up to 100 observations per second.
+Accepted. I agree with the proposed goal since it follows the customer requirements. C1 requires us to consider whether reducing alert latency increases false alarms or missed detections. AC3 requires us to prioritize network traffic while preserving the observations needed for accurate detection and operator investigation. This is important when handling up to 100 observations per second.
 
 **Before**
 
-> Refine the architecture to support rapid wildfire detection.
+Refine the architecture to support rapid wildfire detection.
 
 **Proposed after**
 
-> Refine the path from receiving abnormal sensor observations to actively informing the monitoring operator so the operator is alerted within 10 seconds under a stable network connection at loads up to 100 observations per second.
+Refine the path from receiving abnormal sensor observations to actively informing the monitoring operator so the operator is alerted within 10 seconds under a stable network connection at loads up to 100 observations per second.
 
 ---
 
@@ -585,18 +578,15 @@ Recorded your Step 2 approval and justification verbatim and logged the Step 3 s
 ```
 
 #### Human Decision and Justification
-
-> Accepted. The selected components follow QA1 since they cover the parts of the system that affect detection latency, queueing delays and informing the monitoring operator.
->
-> However, we still need to evaluate whether the proposed architecture can support the 10-second requirement and verify it through testing.
+Accepted. The selected components follow QA1 since they cover the parts of the system that affect detection latency, queueing delays and informing the monitoring operator. However, we still need to evaluate whether the proposed architecture can support the 10-second requirement and verify it through testing.
 
 **Before**
 
-> Refine the path from receiving abnormal sensor observations to actively informing the monitoring operator.
+Refine the path from receiving abnormal sensor observations to actively informing the monitoring operator.
 
 **Proposed after**
 
-> Edge Detection, Field Transfer, Alert Management, and Operator Console.
+Edge Detection, Field Transfer, Alert Management, and Operator Console.
 
 ---
 
@@ -646,19 +636,15 @@ Recorded your Step 3 decision and justification verbatim in [GR06_Prompt_Log.md]
 
 #### Human Decision and Justification
 
-> Accepted. I agree with the proposed tactics because priority-based queueing allows important alerts to have higher priority while preventing ordinary observations from being starved.
->
-> Incremental processing can reduce unnecessary computation. Lossless batching reduces communication overhead while preserving observations.
->
-> Push notifications are important because they actively inform monitoring operators instead of requiring them to manually check for alerts.
+Accepted. I agree with the proposed tactics because priority-based queueing allows important alerts to have higher priority while preventing ordinary observations from being starved. Incremental processing can reduce unnecessary computation. Lossless batching reduces communication overhead while preserving observations. Push notifications are important because they actively inform monitoring operators instead of requiring them to manually check for alerts.
 
 **Before**
 
-> Edge Detection, Field Transfer, Alert Management, and Operator Console.
+Edge Detection, Field Transfer, Alert Management, and Operator Console.
 
 **Proposed after**
 
-> Evaluate observations incrementally at the edge, prioritize potential alerts at both field transfer and central ingestion, batch routine observations without loss, and push new alerts to the operator console after durable central acceptance.
+Evaluate observations incrementally at the edge, prioritize potential alerts at both field transfer and central ingestion, batch routine observations without loss, and push new alerts to the operator console after durable central acceptance.
 
 ---
 
@@ -714,19 +700,15 @@ I recorded your Step 4 approval verbatim, restored the missing prior design entr
 
 #### Human Decision and Justification
 
-> Accepted. Dividing the 10-second requirement into individual latency budgets makes it easier to identify bottlenecks and debug the system.
->
-> Components that require less processing can have smaller latency budgets, while more demanding components can have larger budgets.
->
-> However, we need to test whether these budgets are realistic. If they cannot be maintained, we need to reconsider our architectural decisions or redistribute the budgets.
+Accepted. Dividing the 10-second requirement into individual latency budgets makes it easier to identify bottlenecks and debug the system.´Components that require less processing can have smaller latency budgets, while more demanding components can have larger budgets.  However, we need to test whether these budgets are realistic. If they cannot be maintained, we need to reconsider our architectural decisions or redistribute the budgets.
 
 **Before**
 
-> Evaluate observations incrementally at the edge, prioritize potential alerts at both field transfer and central ingestion, batch routine observations without loss, and push new alerts to the operator console after durable central acceptance.
+Evaluate observations incrementally at the edge, prioritize potential alerts at both field transfer and central ingestion, batch routine observations without loss, and push new alerts to the operator console after durable central acceptance.
 
 **Proposed after**
 
-> Field Transfer prioritizes alerts and key evidence through Field Ingestion, reserves service for routine and recovery traffic, and flushes routine batches after 200 ms or 20 observations, whichever comes first. Alert Management pushes newly accepted alerts through Alert Workflow after durable storage.
+Field Transfer prioritizes alerts and key evidence through Field Ingestion, reserves service for routine and recovery traffic, and flushes routine batches after 200 ms or 20 observations, whichever comes first. Alert Management pushes newly accepted alerts through Alert Workflow after durable storage.
 
 ---
 
@@ -772,18 +754,15 @@ The PlantUML skill reported no warnings on the three revised views, and I visual
 ```
 
 #### Human Decision and Justification
-
-> 'Accepted. The updated diagrams are clean and easy to follow, and the added text makes the architectural behavior easier to understand.
->
-> The diagrams represent the approved performance tactics, including active operator alerting, incremental processing, prioritized transfer and lossless batching.
+Accepted. The updated diagrams are clean and easy to follow, and the added text makes the architectural behavior easier to understand. The diagrams represent the approved performance tactics, including active operator alerting, incremental processing, prioritized transfer and lossless batching.
 
 **Before**
 
-> The console reads alert status, linked evidence, the latest likelihood and location estimates, and any drone inspection recommendation generated by Alert Management.
+The console reads alert status, linked evidence, the latest likelihood and location estimates, and any drone inspection recommendation generated by Alert Management.
 
 **After**
 
-> Subscribe to pushes through Alert Workflow, deduplicate by alert ID, and catch up on pending alerts from durable central state when reconnecting.
+Subscribe to pushes through Alert Workflow, deduplicate by alert ID, and catch up on pending alerts from durable central state when reconnecting.
 
 The updated views and ADRs document the approved performance refinements. [Architecture views](GR06_Architecture.md#4-approved-architecture-views) · [ADRs](GR06_Architecture.md#5-architectural-decision-records)
 
@@ -794,7 +773,7 @@ The updated views and ADRs document the approved performance refinements. [Archi
 #### Human Prompt
 
 ```text
-'Accepted. The updated diagrams are clean and easy to follow, and the added text makes the architectural behavior easier to understand.
+Accepted. The updated diagrams are clean and easy to follow, and the added text makes the architectural behavior easier to understand.
 
 The diagrams represent the approved performance tactics, including active operator alerting, incremental processing, prioritized transfer and lossless batching.
 
@@ -830,19 +809,15 @@ The component, deployment, and sequence views agree on responsibilities and plac
 ```
 
 #### Human Decision and Justification
-
-> Accepted. However, we need to verify through testing
-> that the proposed architecture satisfies the 10-second
-> requirement under the specified conditions before
-> claiming that QA1 has been satisfied.
+Accepted. However, we need to verify through testing that the proposed architecture satisfies the 10-second requirement under the specified conditions before claiming that QA1 has been satisfied.
 
 **Before**
 
-> The component refinements are approved, and the latency allocations and capacity estimates remain provisional until tested.
+The component refinements are approved, and the latency allocations and capacity estimates remain provisional until tested.
 
 **After**
 
-> QA1 and QA2 remain unverified.
+QA1 and QA2 remain unverified.
 
 The [approved evaluation](GR06_Architecture.md#8-iteration-2-evaluation--approved) records the remaining risks and validation needs.
 
@@ -891,18 +866,15 @@ Recovery and catch-up must preserve compatibility with QA1’s 10-second operato
 ```
 
 #### Human Decision and Justification
-
-> Accepted. I agree with the proposed goal because important alerts should receive higher priority rather than treating all network traffic equally.
->
-> However, sufficient bandwidth must be reserved for recovery traffic to meet QA2 without introducing unnecessary delays that could affect QA1.
+Accepted. I agree with the proposed goal because important alerts should receive higher priority rather than treating all network traffic equally. However, sufficient bandwidth must be reserved for recovery traffic to meet QA2 without introducing unnecessary delays that could affect QA1.
 
 **Before**
 
-> Refine the architecture to support reliable data recovery during network failures.
+Refine the architecture to support reliable data recovery during network failures.
 
 **Proposed after**
 
-> Refine ForestGuard to recover at least 98% of the sensor observations collected during a network outage of up to 30 minutes, within five minutes of restoration. Address the risk of missing an alert between console resubscription and catch-up, while preserving the active operator alert path for QA1.
+Refine ForestGuard to recover at least 98% of the sensor observations collected during a network outage of up to 30 minutes, within five minutes of restoration. Address the risk of missing an alert between console resubscription and catch-up, while preserving the active operator alert path for QA1.
 
 ---
 
@@ -947,18 +919,13 @@ Recorded your Step 2 decision and justification verbatim in [GR06_Prompt_Log.md]
 ```
 
 #### Human Decision and Justification
-
-> Accepted. We need sufficient durable storage capacity to preserve collected sensor observations during network disruptions.
->
-> Unlike RAM, durable storage can retain observations during power failures or system restarts, which is important for meeting QA2.
+Accepted. We need sufficient durable storage capacity to preserve collected sensor observations during network disruptions. Unlike RAM, durable storage can retain observations during power failures or system restarts, which is important for meeting QA2.
 
 **Before**
-
-> Refine ForestGuard to recover at least 98% of the sensor observations collected during a network outage of up to 30 minutes, within five minutes of restoration.
+Refine ForestGuard to recover at least 98% of the sensor observations collected during a network outage of up to 30 minutes, within five minutes of restoration.
 
 **Proposed after**
-
-> Field Transfer and its durable staging, the field-to-central link, Alert Management, and Operator Console.
+Field Transfer and its durable staging, the field-to-central link, Alert Management, and Operator Console.
 
 ---
 
@@ -1013,20 +980,15 @@ Recorded your Step 3 decision and justification verbatim in [GR06_Prompt_Log.md]
 ```
 
 #### Human Decision and Justification
-
-> Accepted. I agree because sending all observations again
-> can cause unnecessary network traffic and delays.
->
-> It is better to resend only the unacknowledged observations
-> since the acknowledged ones are already stored centrally.
+Accepted. I agree because sending all observations again can cause unnecessary network traffic and delays. it is better to resend only the unacknowledged observations since the acknowledged ones are already stored centrally.
 
 **Before**
 
-> Field Transfer and its durable staging, the field-to-central link, Alert Management, and Operator Console.
+Field Transfer and its durable staging, the field-to-central link, Alert Management, and Operator Console.
 
 **Proposed after**
 
-> Crash-recoverable journaling, selective retransmission with durable acknowledgement by ID, reserved live and recovery service, and a resumable operator alert subscription.
+Crash-recoverable journaling, selective retransmission with durable acknowledgement by ID, reserved live and recovery service, and a resumable operator alert subscription.
 
 ---
 
@@ -1078,20 +1040,17 @@ Recorded your Step 4 decision and justification verbatim in [GR06_Prompt_Log.md]
 
 #### Human Decision and Justification
 
-> Accepted. Storing duplicate observations would take up
-> unnecessary storage. However, the proposed calculations
-> still need testing and verification to ensure that
-> the design can meet QA2.
+Accepted. Storing duplicate observations would take up unnecessary storage. However, the proposed calculations still need testing and verification to ensure that the design can meet QA2.
 
 **Before**
 
-> Crash-recoverable journaling, selective retransmission with durable acknowledgement by ID, reserved live and recovery service, and a resumable operator alert subscription.
+Crash-recoverable journaling, selective retransmission with durable acknowledgement by ID, reserved live and recovery service, and a resumable operator alert subscription.
 
 **Proposed after**
 
-> After restart, retransmit only records whose central acknowledgements are still pending.
+After restart, retransmit only records whose central acknowledgements are still pending.
 
-> Resume Alert Workflow from the last processed position and continue from missed alerts into live delivery on the same subscription.
+Resume Alert Workflow from the last processed position and continue from missed alerts into live delivery on the same subscription.
 
 ---
 
@@ -1135,16 +1094,15 @@ The storage and bandwidth calculations remain provisional. **QA1 and QA2 remain 
 
 #### Human Decision and Justification
 
-> Accepted. The diagrams are easy to follow and cover
-> the reliability changes that we agreed on.
+Accepted. The diagrams are easy to follow and cover the reliability changes that we agreed on.
 
 **Before**
 
-> After restart, retransmit only records whose central acknowledgements are still pending.
+After restart, retransmit only records whose central acknowledgements are still pending.
 
 **After**
 
-> On restart or partial receipt, retry only records whose acknowledgements remain pending. Central ingestion checks stable IDs and acknowledges matching duplicates without storing a second copy.
+On restart or partial receipt, retry only records whose acknowledgements remain pending. Central ingestion checks stable IDs and acknowledges matching duplicates without storing a second copy.
 
 The updated views and ADRs document the approved recovery refinements. [Architecture views](GR06_Architecture.md#4-approved-architecture-views) · [ADRs](GR06_Architecture.md#5-architectural-decision-records)
 
@@ -1197,26 +1155,17 @@ The requirements trace to the components, interfaces, UML views, and ADRs across
 
 #### Human Decision and Justification
 
-> Accepted. I agree with the evaluation because it covers
-> QA2, AC2 and AC3 while maintaining compatibility with QA1.
->
-> The proposed recovery methods can reduce unnecessary
-> network traffic and prevent duplicate observations from
-> taking up storage.
->
-> However, we still need to test and verify that the
-> architecture can meet both QA1 and QA2 under the
-> specified conditions.
+Accepted. I agree with the evaluation because it coversQA2, AC2 and AC3 while maintaining compatibility with QA1. The proposed recovery methods can reduce unnecessarynetwork traffic and prevent duplicate observations fromtaking up storage. However, we still need to test and verify that the architecture can meet both QA1 and QA2 under the specified conditions.
 
 All three planned ADD iterations are complete. The proposed QA1 threshold remains 10 seconds under the specified conditions and requires customer validation. QA1 and QA2 remain unverified.
 
 **Before**
 
-> Capacity and throughput calculations remain provisional until tested.
+Capacity and throughput calculations remain provisional until tested.
 
 **After**
 
-> The three iterations establish an edge–central structure, add an active operator alert path, and refine observation recovery and console reconnection.
+The three iterations establish an edge–central structure, add an active operator alert path, and refine observation recovery and console reconnection.
 
 The [approved evaluation](GR06_Architecture.md#10-iteration-3-evaluation-and-cross-iteration-review--approved) retains the remaining gaps, risks, assumptions, and validation needs.
 
@@ -1393,6 +1342,25 @@ Do not execute Task 3 or the zero-shot baseline.
 
 ---
 
+### Post-ADD Review – Notification Eligibility After Restart
+
+**Human instruction**
+
+Clarify the existing notification contract so that a durably confirmed wildfire alert remains eligible for notification after a system restart. Preserve the existing architecture.
+
+**AI proposal for human review**
+
+- **Before.** The operator decision sequence showed recording confirmation and making the alert eligible as separate actions.
+- **Proposed after.** The existing Confirmed Alerts interface derives eligibility directly from durable operator confirmation on each read, including after restart. Emergency Notification reuses the same notification identifier and record for that confirmation. [Contract](GR06_Architecture.md#components-and-interface-contracts) · [ADR-04](GR06_Architecture.md#adr-04--operator-confirmation-gates-notification) · [Sequence views](GR06_Architecture.md#43-uml-sequence-diagrams)
+
+**Human review decision and justification**
+
+I approve the notification contract clarification because deriving eligibility directly from durable confirmation removes the need for a separate eligibility state change and reduces the risk of losing a confirmed alert after a restart.
+
+Restart behavior is a design contract and still requires implementation validation.
+
+---
+
 ## 3. Zero-Shot Baseline
 
-Record the complete prompt and unedited AI response from the separate zero-shot session here when it is run.
+**Original transcript unavailable.** The repository and available ForestGuard Codex conversation logs contain no complete original prompt or AI response from a separate zero-shot session. The Task 3 handover recorded the baseline as pending. When the original transcript is available, insert the complete prompt and unedited response here.

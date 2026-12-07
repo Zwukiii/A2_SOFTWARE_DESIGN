@@ -80,8 +80,7 @@ end note
 Operator -> Console : Confirm or reject alert\n[Monitoring Interface]
 Console -> Alerts : Submit operator decision\n[Alert Workflow]
 alt Confirmed
-  Alerts -> Alerts : Record confirmation
-  Alerts -> Alerts : Make alert eligible for notification
+  Alerts -> Alerts : Commit operator confirmation
 else Rejected
   Alerts -> Alerts : Record rejection
 end

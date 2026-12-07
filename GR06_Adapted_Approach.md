@@ -17,12 +17,12 @@
 ## 2. Better Together Methodology
 
 ### 2.1 Understanding the Approach
-The Better Together approach is a methodology where a human architect works together with an LLM  to design a software architectre by following the ADD process.
+The Better Together approach is a methodology where a human architect works together with an LLM  to design a software architecture by following the ADD process.
 Instead of generating the entire architecture with one prompt, the AI follows a structured process where the human architect can review and guide the AI throughout the design process.
 
 
 ### 2.2 Benefits of the Approach
-The Better Together approach can reduce mistakes since the AI works together with the human architect. By dividing a complex problem into smaller parts, it becomes easier to identify and correct problems during the deisng process. Instead of providing one long prompt, the architect guides the AI one step at a time, makjing it easier to maintain context and indetify pontential halluucinations. This also relates to the divide and conquer principle taught in 1DV603.
+The Better Together approach can reduce mistakes since the AI works together with the human architect. By dividing a complex problem into smaller parts, it becomes easier to identify and correct problems during the design process. Instead of providing one long prompt, the architect guides the AI one step at a time, making it easier to maintain context and identify potential 	hallucinations. This also relates to the divide and conquer principle taught in 1DV603.
 
 
 ---
@@ -30,6 +30,8 @@ The Better Together approach can reduce mistakes since the AI works together wit
 ## 3. Attribute-Driven Design (ADD 3.0)
 
 ### 3.1 ADD Process
+
+The seven steps follow Cervantes and Kazman (2024, §4.2). The progressive prompting workflow and human reviews are adapted from Cervantes, Kazman, and Cai (2026, Sections III–IV).
 
 | Step | Description |
 | :--- | :--- |
@@ -47,13 +49,13 @@ Step 1 is performed before the design iterations begin, while Steps 2–7 are re
 The first step is important since it helps us understand what is needed before selecting architectural patterns and technologies. We first need to understand the requirements and then select suitable technologies and patterns based on those requirements.
 
 ### 3.3 Evaluation of Each Iteration
-Evaluating the architectural at the end of each iteration makes it easier to identify and correct mistakes before moving on. Since the deisng steps depends on each other, correcting mistakes early can prevent problems in later iterations. 
+Evaluating the architectural at the end of each iteration makes it easier to identify and correct mistakes before moving on. Since the design steps depends on each other, correcting mistakes early can prevent problems in later iterations. 
 
 
 ---
 
 ## 4. Methodological Adaptation
-The Better Together paper uses C4 representations to describe the software architecture. To align the apporach with 1DV603, we will instead use UML views.
+The Better Together paper uses C4 representations to describe the software architecture. To align the approach with 1DV603, we will instead use UML views.
 
 ### 4.1 C4 vs. UML
 
@@ -70,15 +72,15 @@ A component diagram shows the different software components, their responsibilit
 
 
 ### 4.3 Deployment Diagram
-A deployment diagram shows how and where software elements are deployed across different devices. This makes it easier to understand the infrastructure requirements and where each software elemtn should be deployed.
+A deployment diagram shows how and where software elements are deployed across different devices. This makes it easier to understand the infrastructure requirements and where each software element should be deployed.
 
 
 ### 4.4 Sequence Diagram
-A sequence diagram show the dunamic view of the system by representing how different participants communicate and interact over tiem. In comparision, component and deyployment diagrams represent the static structure of the system.
+A sequence diagram show the dynamic view of the system by representing how different participants communicate and interact over time. In comparison, component and deployment diagrams represent the static structure of the system.
 
 
 ### 4.5 Justification of Adaptation
-The ADD process from the the Better together paper will be maintained. While the architectural views and documentation will follow the modeling pactices taught in 1DV603. UUsing UML component, deployment and sequence diagrams allows us to describe the structure, deployment and interactions of ForestGuard.
+The ADD process from the the Better together paper will be maintained. While the architectural views and documentation will follow the modeling practice taught in 1DV603. Using UML component, deployment and sequence diagrams allows us to describe the structure, deployment and interactions of ForestGuard.
 
 
 ---
@@ -86,7 +88,7 @@ The ADD process from the the Better together paper will be maintained. While the
 ## 5. Prompt Guidelines and Rules
 
 ### 5.1 Prompting Strategy
-The AI will be provided with the necessary information to improve its understanding of the system the chance of receiving relevant response. Specific instructions will aslo be provided about what the AI is allowed and not allowed. The AI will act as an architectural design assistant, while the human is responsible for making the final decision.
+The AI will be provided with the necessary information to improve its understanding of the system the chance of receiving relevant response. Specific instructions will also be provided about what the AI is allowed and not allowed. The AI will act as an architectural design assistant, while the human is responsible for making the final decision.
 
 
 ### 5.2 AI Rules
@@ -105,14 +107,14 @@ The AI will be provided with the necessary information to improve its understand
 | PR10 | Do not claim measured satisfaction of quality attribute requirements without testing or measurement. Identify assumptions, risks and remaining validation needs |
 
 ### 5.3 Human-in-the-Loop Steering
-The human architect is liable for accepting, rejecting or modifying architectural ideas. The AI mst not change approved decisions without human approval. The human reviews the AI output after each ADD step and provides feedback when needed. Accepted ideas must also be verified.
+The human architect is liable for accepting, rejecting or modifying architectural ideas. The AI must not change approved decisions without human approval. The human reviews the AI output after each ADD step and provides feedback when needed. Accepted ideas must also be verified.
 
 ---
 
 ## 6. Architecture Documentation
 
 ### 6.1 Documentation Strategy
-Using one Markdown file makes it easier for both the human and the AI to keep trackk of previous decisions and mantain consistency throughout the iterations. Git will also be used to track changes. Prompts, AI responses, and human decision will be writte in GR06_Prompt_Log.md.
+Using one Markdown file makes it easier for both the human and the AI to keep track of previous decisions and maintain consistency throughout the iterations. Git will also be used to track changes. Prompts, AI responses, and human decision will be written in GR06_Prompt_Log.md.
 
 ### 6.2 Architecture Document Template
 
@@ -164,12 +166,12 @@ The 5 selected use cases in GR06_ArchitecturalDrivers.md cover all 6 functional 
 
 ### 7.4 Review of Constraints and Architectural Concerns
 
-The architecture must follow the techincal constraints (TC1-TC6). Organizational constraint (OC1) and architectural concerns (AC1-AC3) define in GR06_ArchitecturalDrivers.md 
+The architecture must follow the technical constraints (TC1-TC6). Organizational constraint (OC1) and architectural concerns (AC1-AC3) define in GR06_ArchitecturalDrivers.md 
 
 
 ### 7.5 Assumptions and Validation Needs
 
-The numerical targets require customer validation. Available storage capacity, network bandwidth and hardware capabilities have not been specified. Quality attribute requirements cannot be satisfied without testing or measurment.
+The numerical targets require customer validation. Available storage capacity, network bandwidth and hardware capabilities have not been specified. Quality attribute requirements cannot be satisfied without testing or measurement.
 
 
 ---
@@ -181,13 +183,13 @@ The numerical targets require customer validation. Available storage capacity, n
 | Conceptual Class | Description |
 | :--- | :--- |
 | Sensor | Collects environmental observations |
-| SensorObservation | Represents a collected  environmental observation, soruce, location, and observation time. |
+| SensorObservation | Represents a collected  environmental observation, source, location, and observation time. |
 | Location | Represent a geographical location |
 | WildfireAlert | Represent a potential wildfire and its status|
 | MonitoringOperator | Investigates and confirms or rejects alerts |
 | Drone | Collects additional observations |
-| Inspection | Represents an insecption of an affected area |
-| EmergencyResponsePersonnel | Receives notifactions of confirmed alerts |
+| Inspection | Represents an inspection of an affected area |
+| EmergencyResponsePersonnel | Receives notifications of confirmed alerts |
 | Notification | Represents a notification and its delivery and acknowledgment status |
 
 ### 8.2 Relationships Between Conceptual Classes
@@ -213,6 +215,9 @@ The numerical targets require customer validation. Available storage capacity, n
 | 3 |Refine the architecture to support reliable data recovery during network failures | QA2, AC2, AC3 | Completed |
 
 ### 9.1 Justification of Iteration Plan
+
+The structure-first plan follows the Better Together iteration-planning guidance. [Paper](https://doi.org/10.1109/TSE.2026.3706446) · [Companion examples](https://github.com/otrebmuh/ADD_AI)
+
 Performance and reliability are equally important since both have high business value and architectural impact. The first iteration establishes the overall structure. While the following iterations focus on the quality attributes. Each iteration follows ADD step 2-7.
 
 ---
@@ -226,6 +231,5 @@ ChatGPT was used to discuss and understand the Better Together methodology, crea
 - Assignment RE – Requirements Engineering, ForestGuard.
 - Assignment AD – 1DV603 Software Design.
 - Better Together: An LLM-Assisted Approach to Designing Software Architectures Using Attribute-Driven Design (2026).
-
 - Design for Quality – 1DV603 Software Design.
 

@@ -33,6 +33,8 @@ Detection and investigation of potential wildfires have been separated into two 
 
 ### 3.1 Utility Tree
 
+The utility tree and six-part quality attribute scenarios follow Cervantes and Kazman (2024, §2.4).
+
 ```
 Utility
 ├── Performance
@@ -52,12 +54,12 @@ Utility
 
 | Scenario Element | Description |
 | :--- | :--- |
-| Source | Enviromental sensor system |
-| Stimulus | Sensor observations showing abnormal environmental conditions.  |
+| Source | Environmental sensor system |
+| Stimulus | Sensor observations showing abnormal Environmental conditions.  |
 | Environment | Normal operation with a stable network connection and a maximum load of 100 sensor observations per second  |
 | Artifact | ForestGuards wildfire detection functionality |
 | Response | Detect a potential wildfire and alert the monitoring operator |
-| Response Measure | Alert the monitoring operator within a maximum of 10 seconds after receiving observations showing abnormal environmental condtions |
+| Response Measure | Alert the monitoring operator within a maximum of 10 seconds after receiving observations showing abnormal environmental conditions|
 
 The suggested numerical target requires customer validation to make sure that it is realistic.
 
@@ -65,9 +67,9 @@ The suggested numerical target requires customer validation to make sure that it
 
 | Scenario Element | Description |
 | :--- | :--- |
-| Source | Wireless communcation network|
+| Source | Wireless communication network|
 | Stimulus | A temporary network failure interrupts the transmission of sensor observations |
-| Environment | A temporary network fialure lasting up to 30 minutes |
+| Environment | A temporary network failure lasting up to 30 minutes |
 | Artifact | ForestGuards sensor observation collection and recovery functionality |
 | Response | Recover sensor observations after the network connection is restored |
 | Response Measure | Recover at least 98% of the sensor observations collected during the network failure within a maximum of 5 minutes after the connection is restored |
@@ -90,7 +92,7 @@ The suggested numerical target requires customer validation to make sure that it
 Rapid detection of potential wildfires allows monitoring operator and emergency response personnel to react faster, minimizing damage to important facilities, infrastructure, and the surrounding environment.
 
 **Architectural Impact:**
-The architecture must support efficient processing of sensor observations and minimize communcation delays to make sure that monitoring operators are alerted within 10 seconds.
+The architecture must support efficient processing of sensor observations and minimize communication delays to make sure that monitoring operators are alerted within 10 seconds.
 
 
 ### 4.2 QA2 – Reliability
@@ -99,7 +101,7 @@ The architecture must support efficient processing of sensor observations and mi
 Recovering sensor observations after a temporary network failure is important for preserving evidence, allowing monitoring operators to investigate wildfire incidents, make informed decisions and improve future wildfire detection potentially making it easier to control wildfires and limit damage.
 
 **Architectural Impact:**
-The architeceture must provide enough storage capacity to preserve sensor observations during temporary network failures and support efficient data recovery within 5 minutes after the connection is restored.
+The architecture must provide enough storage capacity to preserve sensor observations during temporary network failures and support efficient data recovery within 5 minutes after the connection is restored.
 
 ### 4.3 Selected Primary Architectural Drivers
 Both QA1 and QA2 are selected as primary architectural drivers because of their high business value and major impact on architectural decisions.
@@ -114,7 +116,7 @@ Performance is important for rapid wildfire detection, while reliability is impo
 
 | ID | Description |
 | :--- | :--- |
-| TC1 | Limted network bandwidth |
+| TC1 | Limited network bandwidth |
 | TC2 | Intermittent network connectivity |
 | TC3 | Communication failures |
 | TC4 | Unreliable power supply in remote environments |
@@ -139,7 +141,7 @@ Preserving sensor observations during temporary network failures requires accept
 
 
 ### AC3 – Communication Overhead vs. Detection Accuracy
-The Architecture must balance amount of transmitted sensor data with the limited network bandwith. Transmitting large amounts of data can cause communicatyion delays. While reducing the amount of transmitted data may affect wildfire detection accuracy.
+The Architecture must balance amount of transmitted sensor data with the limited network bandwidth. Transmitting large amounts of data can cause communication delays. While reducing the amount of transmitted data may affect wildfire detection accuracy.
 
 
 ---
@@ -152,3 +154,4 @@ ChatGPT was used to discuss and reflect on architectural drivers, as well to cre
 ## 8. References
 - Assignment RE - Requirements Engineering, ForestGuard.
 - Assignment AD
+- Humberto Cervantes and Rick Kazman. *Designing Software Architectures: A Practical Approach*. 2nd ed., Addison-Wesley Professional, 2024. ISBN 978-0-13-810802-1. Chapter 2, §2.4 covers architectural drivers, quality attribute scenarios, and the utility tree. [Publisher record](https://www.pearson.com/en-us/subject-catalog/p/designing-software-architectures/P200000010265/9780138108021)
